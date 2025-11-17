@@ -3,6 +3,7 @@ import TodoItem from "./assets/components/TodoItem";
 import "./App.css";
 import { useEffect, useState, useCallback } from "react";
 import { nanoid } from "nanoid";
+import TodoInput from "./assets/components/TodoInput";
 
 function App() {
   const [todos, setTodos] = useState(() => {
@@ -47,19 +48,11 @@ function App() {
       <h3 className="text-sm text-center mb-8">
         Created by. Michael Andreas Prasetio
       </h3>
-      <div className="flex flex-row justify-center mb-5">
-        <input
-          className="w-full bg-white border border-gray-400 rounded-sm px-2 py-2 focus:outline-none"
-          type="text"
-          placeholder="Add a new task..."
-          enterKeyHint="send"
-          onChange={(e) => setTodoText(e.target.value)}
-          value={todoText}
-        />
-        <button onClick={addTodo}>
-          <PaperAirplaneIcon className="h-8 ml-2 w-8 text-[#32965D] hover:cursor-pointer hidden sm:inline-block" />
-        </button>
-      </div>
+      <TodoInput
+        onChange={(e) => setTodoText(e.target.value)}
+        value={todoText}
+        onSend={addTodo}
+      />
       <div className="todo-list flex flex-col gap-3">
         {todos.map((value) => {
           return (
